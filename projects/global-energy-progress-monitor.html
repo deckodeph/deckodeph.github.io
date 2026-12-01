@@ -1486,7 +1486,7 @@
         }
         
         /* DESCRIPTION PANEL */
-        
+
         .insight-description {
             display: grid;
             grid-template-rows: 0fr;
@@ -1499,16 +1499,43 @@
         .insight-description-inner {
             min-height: 0;
             overflow: hidden;
+            padding: 0 35px;
         }
         
-        .insight-description p {
+        /* FINDING AND RECOMMENDATION BLOCKS */
+        
+        .insight-detail-group {
+            padding: 22px 0;
+        }
+        
+        .insight-detail-label {
+            display: inline-block;
+            margin-bottom: 10px;
+            color: var(--mck-electric-blue);
+            font-size: .72rem;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+        }
+        
+        .insight-detail-group p {
             margin: 0;
-            padding: 0 35px;
+            padding: 0;
             color: #35495c;
             font-size: .9rem;
             line-height: 1.9;
             text-align: justify;
-            transition: padding .3s ease;
+        }
+        
+        /* RECOMMENDATION SEPARATION */
+        
+        .insight-detail-group.recommendation {
+            border-top: 1px solid #cbdbea;
+            padding-top: 20px;
+        }
+        
+        .insight-detail-group.recommendation
+        .insight-detail-label {
+            color: #a17b16;
         }
         
         /* HOVER AND ACTIVE STATES */
@@ -1524,21 +1551,10 @@
             opacity: 1;
         }
         
-        .insight-item:hover .insight-description p,
-        .insight-item.active .insight-description p {
-            padding: 22px 35px;
-        }
-        
-        /* KEYBOARD ACCESSIBILITY */
-        
-        .insight-header:focus-visible {
-            outline: 2px solid var(--mck-electric-blue);
-            outline-offset: 3px;
-        }
-        
         /* MOBILE */
         
         @media (max-width: 600px) {
+        
             .insight-header {
                 grid-template-columns: 42px 3px 1fr;
                 gap: 13px;
@@ -1555,29 +1571,31 @@
                 font-size: 1rem;
             }
         
-            .insight-description p {
+            .insight-description-inner {
+                padding: 0 20px;
+            }
+        
+            .insight-detail-group {
+                padding: 18px 0;
+            }
+        
+            .insight-detail-group p {
                 font-size: .82rem;
                 line-height: 1.8;
-                text-align: justify;
+                text-align: left;
             }
         
-            .insight-item:hover .insight-description p,
-            .insight-item.active .insight-description p {
-                padding: 18px 20px;
-            }
         }
-        
         @media (prefers-reduced-motion: reduce) {
             .insight-header,
             .insight-number,
             .insight-accent::after,
             .insight-description,
-            .insight-description p {
+            .insight-detail-group,
+            .insight-detail-group p {
                 transition: none;
             }
         }
-
-
 
         /* FOOTER */
 
@@ -2431,16 +2449,16 @@
     <section class="insights-section">
         <div class="container">
     
-            <p class="eyebrow">05 / Project Insights</p>
+            <p class="eyebrow">05 / Project Insights &amp; Recommendations</p>
     
             <h2 class="section-title">
-                Key Insights from the Analysis
+                Data Findings to Actionable Insights
             </h2>
     
             <p class="section-intro">
-                Three key findings drawn from the analysis of global
-                energy indicators, highlighting progress, differences,
-                and areas that require further attention.
+                Key findings from the analysis of global energy indicators, 
+                revealing progress, disparities, and opportunities for improvement, 
+                alongside recommendations for addressing identified gaps.
             </p>
     
             <div class="insights-panel">
@@ -2466,16 +2484,29 @@
     
                     <div class="insight-description">
                         <div class="insight-description-inner">
-                            <p>
-                                The line chart shows sustained long-term growth in
-                                electricity access, particularly in the later years.
-                                However, only 57.6% of countries achieved 100% access
-                                across all areas. This indicates that global progress
-                                has not yet translated into universal access.
-                                Continued efforts should prioritize underserved
-                                communities and countries with remaining electricity
-                                access gaps.
-                            </p>
+                    
+                            <div class="insight-detail-group">
+                                <span class="insight-detail-label">KEY FINDING</span>
+                    
+                                <p>
+                                    The line chart shows sustained long-term growth in
+                                    electricity access, particularly in the later years.
+                                    However, only 57.6% of countries achieved 100% access
+                                    across all areas. This indicates that global progress
+                                    has not yet translated into universal access.
+                                </p>
+                            </div>
+                    
+                            <div class="insight-detail-group recommendation">
+                                <span class="insight-detail-label">RECOMMENDED ACTION</span>
+                    
+                                <p>
+                                    Prioritize underserved communities and countries
+                                    with remaining electricity access gaps to help
+                                    advance universal electricity access.
+                                </p>
+                            </div>
+                    
                         </div>
                     </div>
     
@@ -2502,17 +2533,30 @@
     
                     <div class="insight-description">
                         <div class="insight-description-inner">
-                            <p>
-                                Fewer than half of countries meet the dashboard's
-                                benchmarks for renewable energy adoption and energy
-                                efficiency. Meanwhile, high renewable electricity-
-                                generating capacity per capita, as seen in Iceland
-                                and Norway, does not necessarily indicate universal
-                                or affordable electricity access. Countries should
-                                continue expanding clean-energy adoption, improving
-                                energy efficiency, and addressing gaps in electricity
-                                access.
-                            </p>
+                    
+                            <div class="insight-detail-group">
+                                <span class="insight-detail-label">KEY FINDING</span>
+                    
+                                <p>
+                                    Fewer than half of countries meet the dashboard's
+                                    benchmarks for renewable energy adoption and energy
+                                    efficiency. Meanwhile, high renewable electricity-
+                                    generating capacity per capita, as seen in Iceland
+                                    and Norway, does not necessarily indicate universal
+                                    or affordable electricity access.
+                                </p>
+                            </div>
+                    
+                            <div class="insight-detail-group recommendation">
+                                <span class="insight-detail-label">RECOMMENDED ACTION</span>
+                    
+                                <p>
+                                    Continue expanding clean-energy adoption, improving
+                                    energy efficiency, and addressing gaps in
+                                    electricity access.
+                                </p>
+                            </div>
+                    
                         </div>
                     </div>
     
@@ -2539,20 +2583,32 @@
     
                     <div class="insight-description">
                         <div class="insight-description-inner">
-                            <p>
-                                The clean-energy financial-flow chart identifies
-                                major funding recipients, while the electricity-
-                                access table highlights countries with substantial
-                                access gaps. Comparing these indicators can help
-                                identify where financial support and electrification
-                                needs may not align. Further assessment of funding
-                                allocation and country-level needs is necessary to
-                                help direct support toward underserved areas.
-                            </p>
+                    
+                            <div class="insight-detail-group">
+                                <span class="insight-detail-label">KEY FINDING</span>
+                    
+                                <p>
+                                    The clean-energy financial-flow chart identifies
+                                    major funding recipients, while the electricity-
+                                    access table highlights countries with substantial
+                                    access gaps. Comparing these indicators can help
+                                    identify where financial support and electrification
+                                    needs may not align.
+                                </p>
+                            </div>
+                    
+                            <div class="insight-detail-group recommendation">
+                                <span class="insight-detail-label">RECOMMENDED ACTION</span>
+                    
+                                <p>
+                                    Further assess funding allocation alongside
+                                    country-level energy needs to help direct support
+                                    toward underserved areas.
+                                </p>
+                            </div>
+                    
                         </div>
                     </div>
-    
-                </div>
     
             </div>
     
