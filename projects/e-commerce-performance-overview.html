@@ -1,1 +1,3123 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Global Energy Progress Monitor | DECKode</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --mck-deep-blue: #002244;
+            --mck-electric-blue: #005A9C;
+            --mck-bg-light: #F4F6F9;
+            --mck-text-dark: #121212;
+            --mck-text-muted: #565656;
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Plus Jakarta Sans', sans-serif;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            color: var(--mck-text-dark);
+            background: #fff;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* NAVIGATION */
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255,255,255,.96);
+            border-bottom: 1px solid #e0e0e0;
+            z-index: 1000;
+            backdrop-filter: blur(8px);
+        }
+
+        .nav-container {
+            height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.7rem;
+            font-weight: 800;
+            letter-spacing: -.5px;
+            color: var(--mck-deep-blue);
+        }
+
+        .logo span {
+            color: var(--mck-electric-blue);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-size: .9rem;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--mck-electric-blue);
+        }
+
+        .nav-cta {
+            background: var(--mck-deep-blue);
+            color: white !important;
+            padding: 10px 20px;
+            border-radius: 3px;
+        }
+
+        .nav-cta:hover {
+            background: var(--mck-electric-blue);
+        }
+
+        /* GENERAL */
+
+        section {
+            padding: 85px 0;
+        }
+
+        .eyebrow {
+            color: var(--mck-electric-blue);
+            font-size: .76rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            color: var(--mck-deep-blue);
+            line-height: 1.2;
+            margin-bottom: 18px;
+        }
+
+        .section-intro {
+            max-width: 720px;
+            color: var(--mck-text-muted);
+            margin-bottom: 38px;
+        }
+
+        /* HERO */
+
+        .project-hero {
+            padding: 145px 0 65px;
+            background: var(--mck-bg-light);
+        }
+
+        .breadcrumb {
+            font-size: .83rem;
+            color: var(--mck-text-muted);
+            margin-bottom: 30px;
+        }
+
+        .breadcrumb a {
+            color: var(--mck-electric-blue);
+        }
+
+        .project-label {
+            display: inline-block;
+            background: #e5edf5;
+            color: var(--mck-deep-blue);
+            padding: 7px 13px;
+            font-size: .72rem;
+            font-weight: 700;
+            letter-spacing: 1.3px;
+            margin-bottom: 20px;
+        }
+
+        .project-hero h1 {
+            font-family: var(--font-serif);
+            font-size: clamp(2.6rem, 6vw, 4.5rem);
+            color: var(--mck-deep-blue);
+            line-height: 1.12;
+            max-width: 850px;
+            margin-bottom: 18px;
+        }
+
+        .project-subtitle {
+            color: var(--mck-electric-blue);
+            font-size: .88rem;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            margin-bottom: 22px;
+        }
+
+        .hero-description {
+            max-width: 750px;
+            font-size: 1.04rem;
+            color: var(--mck-text-muted);
+        }
+        
+        /* PROJECT HERO TWO-COLUMN LAYOUT */
+        
+        /* HERO BACKGROUND ANIMATION */
+        
+        .project-hero {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+        }
+        
+        /* Use the content container as the positioning boundary */
+        .project-hero > .container {
+            position: relative;
+        }
+        
+        /* VIDEO POSITION AND SIZE */
+        .project-hero-visual {
+            position: absolute;
+            top: 70px;
+            right: 24px;
+            width: 48%;
+            max-width: 560px;
+            height: 360px;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        
+        .hero-animation {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: right center;
+            opacity: 0.65;
+            mix-blend-mode: multiply;
+            background: transparent;
+            border: none;
+        }
+        
+        /* KEEP THE ORIGINAL HERO CONTENT ABOVE THE VIDEO */
+        .project-hero .container > :not(.project-hero-visual) {
+            position: relative;
+            z-index: 1;
+        }
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 28px;
+        }
+
+        .tag {
+            border: 1px solid #d6dfe8;
+            padding: 7px 14px;
+            font-size: .78rem;
+            color: var(--mck-deep-blue);
+            background: white;
+        }
+
+        /* PROJECT INFORMATION */
+
+        .project-meta {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            border: 1px solid #e4e8ed;
+            margin-top: 45px;
+            background: white;
+        }
+
+        .meta-item {
+            padding: 20px;
+            border-right: 1px solid #e4e8ed;
+        }
+
+        .meta-item:last-child {
+            border-right: none;
+        }
+
+        .meta-label {
+            display: block;
+            color: #777;
+            font-size: .72rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+
+        .meta-value {
+            color: var(--mck-deep-blue);
+            font-weight: 600;
+            font-size: .9rem;
+        }
+
+        /* IMAGES */
+
+        .image-frame {
+            background: var(--mck-bg-light);
+            border: 1px solid #e2e6eb;
+            overflow: hidden;
+        }
+
+        .image-frame img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .image-caption {
+            color: #777;
+            font-size: .78rem;
+            margin-top: 10px;
+        }
+
+        .dashboard-section {
+            padding-top: 70px;
+        }
+
+        .dashboard-frame {
+            background: transparent;
+            padding: 0px;
+            border: none;
+        }
+
+        .dashboard-frame img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        /* OVERVIEW */
+        /* INTERACTIVE PROJECT OVERVIEW */
+        
+        .overview-section {
+            position: relative;
+            overflow: hidden;
+            background: #fff;
+        }
+        
+        .overview-layout {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 65px;
+            align-items: start;
+        }
+
+        .overview-layout > :nth-child(2) {
+            margin-top: 35px;
+        }
+        
+        .overview-text {
+            position: relative;
+        }
+        
+        .overview-text > p:not(.eyebrow) {
+            color: var(--mck-text-muted);
+            margin-bottom: 18px;
+        }
+        
+        .overview-kicker {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 30px;
+            color: var(--mck-electric-blue);
+            font-size: .72rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+        
+        .overview-kicker::before {
+            content: "";
+            width: 28px;
+            height: 1px;
+            background: var(--mck-electric-blue);
+        }
+        
+        /* OBJECTIVE EXPLORER */
+        
+        .objective-explorer {
+            min-width: 0;
+        }
+        
+        .objective-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 17px;
+        }
+        
+        .objective-heading span {
+            color: var(--mck-text-muted);
+            font-size: .7rem;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+        }
+        
+        .objective-count {
+            color: var(--mck-electric-blue) !important;
+            font-size: .8rem !important;
+            letter-spacing: 1px !important;
+            font-variant-numeric: tabular-nums;
+        }
+        
+        /* OBJECTIVE SELECTOR */
+        
+        .objective-options {
+            display: grid;
+            gap: 10px;
+        }
+        
+        .objective-option {
+            position: relative;
+            display: grid;
+            grid-template-columns: 48px 1fr 25px;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+            padding: 17px 18px;
+            border: 1px solid #e3e8ed;
+            background: white;
+            text-align: left;
+            cursor: pointer;
+            transition: border-color .3s ease,
+                        background .3s ease,
+                        transform .3s ease,
+                        box-shadow .3s ease;
+        }
+        
+        .objective-option:hover {
+            border-color: #9bbbd5;
+            transform: translateX(4px);
+        }
+        
+        .objective-option.active {
+            border-color: var(--mck-electric-blue);
+            background: #edf4fa;
+            box-shadow: 0 5px 18px rgba(0, 50, 90, .07);
+        }
+        
+        .objective-option-number {
+            display: grid;
+            place-items: center;
+            width: 42px;
+            height: 42px;
+            border: 1px solid #dce4ec;
+            border-radius: 50%;
+            color: var(--mck-electric-blue);
+            font-size: .78rem;
+            font-weight: 700;
+            transition: all .3s ease;
+        }
+        
+        .objective-option.active .objective-option-number {
+            background: var(--mck-deep-blue);
+            border-color: var(--mck-deep-blue);
+            color: white;
+        }
+        
+        .objective-option-text {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+        
+        .objective-option-text strong {
+            color: var(--mck-deep-blue);
+            font-size: .91rem;
+            font-weight: 700;
+        }
+        
+        .objective-option-text span {
+            color: var(--mck-text-muted);
+            font-size: .76rem;
+        }
+        
+        .objective-option-arrow {
+            color: #91a2b2;
+            font-size: 1.1rem;
+            transition: transform .3s ease, color .3s ease;
+        }
+        
+        .objective-option.active .objective-option-arrow {
+            color: var(--mck-electric-blue);
+            transform: translateX(3px);
+        }
+        
+        /* OBJECTIVE DETAIL PANEL */
+        
+        .objective-detail {
+            position: relative;
+            margin-top: 15px;
+            padding: 25px;
+            min-height: 225px;
+            overflow: hidden;
+            background: var(--mck-deep-blue);
+            color: white;
+            animation: objectiveReveal .35s ease;
+        }
+        
+        .objective-detail::after {
+            content: "";
+            position: absolute;
+            right: -45px;
+            bottom: -75px;
+            width: 190px;
+            height: 190px;
+            border: 1px solid rgba(255,255,255,.10);
+            border-radius: 50%;
+            box-shadow: 0 0 0 22px rgba(255,255,255,.025),
+                        0 0 0 45px rgba(255,255,255,.02);
+            pointer-events: none;
+        }
+        
+        .objective-detail-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+        
+        .objective-detail-label {
+            color: #9bc9eb;
+            font-size: .68rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+        
+        .objective-detail-index {
+            color: rgba(255,255,255,.55);
+            font-size: .75rem;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+        }
+        
+        .objective-detail h3 {
+            position: relative;
+            z-index: 1;
+            max-width: 420px;
+            margin-bottom: 10px;
+            color: white;
+            font-family: var(--font-serif);
+            font-size: 1.55rem;
+            line-height: 1.3;
+        }
+        
+        .objective-detail p {
+            position: relative;
+            z-index: 1;
+            max-width: 460px;
+            color: #d1dce7;
+            font-size: .85rem;
+            line-height: 1.8;
+        }
+        
+        .objective-detail-bottom {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,.17);
+        }
+        
+        .objective-detail-bottom span {
+            color: #9bc9eb;
+            font-size: .68rem;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+        
+        .objective-progress {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .objective-progress span {
+            width: 22px;
+            height: 3px;
+            background: rgba(255,255,255,.25);
+            transition: background .3s ease, width .3s ease;
+        }
+        
+        .objective-progress span.active {
+            width: 35px;
+            background: #75b6e5;
+        }
+        
+        @keyframes objectiveReveal {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+        
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* OVERVIEW RESPONSIVE */
+        
+        @media (max-width: 800px) {
+            .overview-layout {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+        
+            .objective-explorer {
+                max-width: 650px;
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .objective-option {
+                grid-template-columns: 42px 1fr 18px;
+                gap: 11px;
+                padding: 14px 12px;
+            }
+        
+            .objective-option-number {
+                width: 38px;
+                height: 38px;
+            }
+        
+            .objective-option-text strong {
+                font-size: .83rem;
+            }
+        
+            .objective-option-text span {
+                font-size: .7rem;
+            }
+        
+            .objective-detail {
+                padding: 21px;
+                min-height: 0;
+            }
+        
+            .objective-detail h3 {
+                font-size: 1.35rem;
+            }
+        }
+        
+        /* ACCESSIBILITY */
+        
+        .objective-option:focus-visible {
+            outline: 3px solid #75b6e5;
+            outline-offset: 3px;
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            .objective-option,
+            .objective-option-number,
+            .objective-option-arrow,
+            .objective-progress span {
+                transition: none;
+            }
+        
+            .objective-detail {
+                animation: none;
+            }
+        }
+
+        /* INDICATORS */
+
+        .indicator-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .indicator-card {
+            border: 1px solid #e3e8ed;
+            padding: 25px;
+            background: white;
+        }
+
+        .indicator-number {
+            color: var(--mck-electric-blue);
+            font-size: .78rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .indicator-card h3 {
+            color: var(--mck-deep-blue);
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .indicator-card p {
+            color: var(--mck-text-muted);
+            font-size: .88rem;
+        }
+
+        
+        /* KPI SHOWCASE */
+        
+        /* SDG TARGET TIMELINE */
+        
+        .target-explorer {
+            max-width: 850px;
+            margin: 45px auto 0;
+        }
+        
+        .target-list {
+            --active-progress: 0%;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 17px;
+            padding: 5px 0;
+        }
+        
+        /* Vertical connecting line */
+        
+        .target-list::before,
+        .target-list::after {
+            content: "";
+            position: absolute;
+            top: 32px;
+            left: 26px;
+            width: 3px;
+            border-radius: 5px;
+        }
+        
+        .target-list::before {
+            bottom: 32px;
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid #dce4ec;
+        }
+        
+        .target-list::after {
+            height: var(--active-progress);
+            background: var(--mck-electric-blue);
+            transition: height 0.35s ease;
+            z-index: 1;
+        }
+        
+        /* Individual target */
+        
+        .target-item {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            width: 100%;
+            min-width: 0;
+            padding: 0;
+            border: none;
+            background: transparent;
+            text-align: left;
+            cursor: pointer;
+        }
+        
+        /* Target circle */
+        
+        .target-circle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 54px;
+            width: 54px;
+            height: 54px;
+            border: 2px solid #dce4ec;
+            border-radius: 50%;
+            background: white;
+            color: var(--mck-deep-blue);
+            font-size: 0.78rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+        
+        .target-item:hover .target-circle,
+        .target-item.active .target-circle {
+            transform: scale(1.12);
+            border-color: var(--mck-electric-blue);
+            background: var(--mck-electric-blue);
+            color: white;
+            box-shadow: 0 5px 18px rgba(0, 90, 156, 0.18);
+        }
+        
+        /* Target label */
+        
+        .target-label {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-width: 0;
+            flex: 1;
+            padding: 13px 18px;
+            border: 1px solid transparent;
+            border-radius: 5px;
+            background: transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .target-label strong {
+            color: var(--mck-deep-blue);
+            font-size: 0.95rem;
+            font-weight: 700;
+            transition: color 0.3s ease;
+        }
+        
+        .target-label span {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            color: var(--mck-text-muted);
+            font-size: 0.83rem;
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+        
+        .target-item:hover .target-label,
+        .target-item.active .target-label {
+            background: #edf4fa;
+            border-color: #dce8f2;
+        }
+        
+        .target-item:hover .target-label span,
+        .target-item.active .target-label span {
+            max-height: 100px;
+            margin-top: 5px;
+            opacity: 1;
+        }
+        
+        .target-item:hover .target-label strong,
+        .target-item.active .target-label strong {
+            color: var(--mck-electric-blue);
+        }
+        
+        /* KPI INFORMATION CARD */
+        
+        .target-detail {
+            display: none;
+            grid-template-columns: 0.85fr 1.15fr;
+            gap: 28px;
+            align-items: center;
+        
+            /* Position directly below the selected target */
+            width: calc(100% - 74px);
+            margin: 0 0 0 74px;
+        
+            padding: 28px;
+            background: var(--mck-bg-light);
+            border: 1px solid #e3e8ed;
+            border-left: 3px solid var(--mck-electric-blue);
+        
+            animation: targetFadeIn 0.3s ease;
+        }
+        
+        .target-detail.visible {
+            display: grid;
+        }
+        
+        .target-detail-image {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 0;
+            min-height: 180px;
+            padding: 8px;
+            overflow: hidden;
+            background: var(--mck-bg-light);
+        }
+        
+        .target-detail-image img {
+            display: block;
+            width: 100%;
+            max-height: 210px;
+            object-fit: contain;
+            mix-blend-mode: multiply;
+        }
+        
+        .target-detail-info {
+            min-width: 0;
+        }
+        
+        .target-detail-label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--mck-electric-blue);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+        }
+        
+        .target-detail-info h3 {
+            margin-bottom: 12px;
+            color: var(--mck-deep-blue);
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            line-height: 1.3;
+        }
+        
+        .target-detail-info p {
+            color: var(--mck-text-muted);
+            font-size: 0.88rem;
+            line-height: 1.8;
+        }
+        
+        @keyframes targetFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* RESPONSIVE TARGET TIMELINE */
+        
+        @media (max-width: 600px) {
+            .target-list {
+                gap: 12px;
+            }
+        
+            .target-item {
+                gap: 12px;
+            }
+        
+            .target-circle {
+                flex-basis: 48px;
+                width: 48px;
+                height: 48px;
+                font-size: 0.72rem;
+            }
+        
+            .target-item:hover .target-circle,
+            .target-item.active .target-circle {
+                flex-basis: 54px;
+                width: 54px;
+                height: 54px;
+            }
+        
+            .target-list::before,
+            .target-list::after {
+                left: 23px;
+            }
+        
+            .target-label {
+                padding: 10px 12px;
+            }
+        
+            .target-label strong {
+                font-size: 0.85rem;
+            }
+        
+            .target-label span {
+                font-size: 0.78rem;
+            }
+        
+            .target-detail,
+            .target-detail.visible {
+                grid-template-columns: 1fr;
+                gap: 15px;
+                padding: 20px;
+            
+                width: calc(100% - 60px);
+                margin-left: 60px;
+            }
+            .target-detail-image {
+                min-height: 120px;
+            }
+        
+            .target-detail-image img {
+                max-height: 160px;
+            }
+        
+            .target-detail-info h3 {
+                font-size: 1.3rem;
+            }
+        }
+
+
+
+        /* PROCESS */
+        
+                
+        /* PROCESS WORKFLOW */
+        
+        .process-flow {
+            --progress: 0%;
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 18px;
+            position: relative;
+            margin-top: 45px;
+        }
+        
+        .process-flow::before,
+        .process-flow::after {
+            content: "";
+            position: absolute;
+            top: 19px;
+            left: 7%;
+            height: 3px;
+            z-index: 0;
+        }
+        
+        .process-flow::before {
+            width: 86%;
+            background: #dce4ec;
+        }
+        
+        .process-flow::after {
+            width: var(--progress);
+            max-width: 86%;
+            background: var(--mck-electric-blue);
+            transition: width .35s ease;
+        }
+        
+        .process-card {
+            min-width: 0;
+            position: relative;
+            z-index: 1;
+            cursor: pointer;
+        }
+        
+        .process-step {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+        
+        .process-number {
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            border: 2px solid #dce4ec;
+            border-radius: 50%;
+            background: white;
+            color: var(--mck-text-muted);
+            font-size: .78rem;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+        
+        .process-card.active .process-number {
+            background: var(--mck-deep-blue);
+            border-color: var(--mck-deep-blue);
+            color: white;
+        }
+        
+      .process-summary {
+            position: relative;
+            z-index: 2;
+            display: inline-block;
+            padding: 4px 8px;
+            background: white;
+            color: var(--mck-deep-blue);
+            font-size: .82rem;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+                
+        .process-image-button,
+        .dashboard-open {
+            display: block;
+            width: 100%;
+            padding: 0;
+            border: 1px solid #e2e6eb;
+            background: white;
+            cursor: pointer;
+            overflow: hidden;
+        }
+        
+        .process-image-button img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: contain;
+            transition: transform .35s ease;
+        }
+        
+       .process-card:hover .process-image-button img {
+            transform: scale(1.045);
+        }
+        
+        .process-card h3 {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            color: var(--mck-deep-blue);
+            margin: 15px 0 8px;
+        }
+        
+        .process-card p {
+            color: var(--mck-text-muted);
+            font-size: .82rem;
+        }
+        
+        .process-details {
+            display: none;
+            margin-top: 14px;
+            padding: 16px 17px;
+            background: var(--mck-bg-light);
+            border-left: 2px solid var(--mck-electric-blue);
+            border-radius: 0 6px 6px 0;
+            animation: fadeIn .25s ease;
+        }
+        
+        .process-card:hover .process-details {
+            display: block;
+        }
+        
+        .process-details strong {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--mck-deep-blue);
+            font-size: .68rem;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+        
+        .process-details ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        
+        .process-details li {
+            position: relative;
+            padding-left: 13px;
+            margin-bottom: 7px;
+            color: var(--mck-text-muted);
+            font-size: .78rem;
+            line-height: 1.6;
+        }
+        
+        .process-details li:last-child {
+            margin-bottom: 0;
+        }
+        
+        .process-details li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--mck-electric-blue);
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(4px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* IMAGE MODAL */
+        
+        .image-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            padding: 30px 18px;
+            background: rgba(0, 20, 40, .82);
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .image-modal.open {
+            display: flex;
+        }
+        
+        .image-modal-content {
+            position: relative;
+            width: 100%;
+            max-width: 1050px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 25px;
+            background: white;
+        }
+        
+        .image-modal-close {
+            position: sticky;
+            top: 0;
+            float: right;
+            z-index: 2;
+            width: 36px;
+            height: 36px;
+            border: none;
+            background: var(--mck-deep-blue);
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .image-modal-image {
+            width: 100%;
+            max-height: 62vh;
+            object-fit: contain;
+            clear: both;
+            margin-bottom: 20px;
+        }
+        
+        .image-modal-content h3 {
+            color: var(--mck-deep-blue);
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+        
+        .image-modal-description {
+            color: var(--mck-text-muted);
+            margin-bottom: 18px;
+        }
+        
+        .image-modal-list {
+            padding-left: 20px;
+            color: var(--mck-text-muted);
+        }
+        
+        .image-modal-list li {
+            margin-bottom: 7px;
+        }
+        
+        .dashboard-open {
+            border: none;
+            background: transparent;
+        }
+        
+        .dashboard-open img {
+            width: 100%;
+            height: auto;
+            transition: transform .3s ease;
+        }
+        
+        .dashboard-open:hover img {
+            transform: scale(1.015);
+        }
+        
+        @media (max-width: 1000px) {
+            .process-flow {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                row-gap: 35px;
+            }
+        
+            .process-flow::before,
+            .process-flow::after {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .process-flow {
+                grid-template-columns: 1fr;
+            }
+        
+            .image-modal-content {
+                padding: 18px;
+            }
+        }
+
+        /* FINDINGS */
+
+        .finding-placeholder {
+            background: var(--mck-bg-light);
+            padding: 35px;
+            border-left: 3px solid var(--mck-electric-blue);
+        }
+
+        .finding-placeholder p {
+            color: var(--mck-text-muted);
+        }
+
+        .finding-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .finding-card {
+            border: 1px solid #e3e8ed;
+            padding: 20px;
+        }
+
+        .finding-card img {
+            width: 100%;
+            margin-bottom: 18px;
+        }
+
+        .finding-card h3 {
+            color: var(--mck-deep-blue);
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .finding-card p {
+            color: var(--mck-text-muted);
+            font-size: .9rem;
+        }
+
+  
+        /* RECOGNITION */
+        
+        .recognition-section {
+            background: var(--mck-bg-light);
+        }
+        
+        .recognition-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+        
+        .award-card {
+            background: white;
+            border: 1px solid #e1e5e9;
+            padding: 25px;
+        }
+        
+        .award-certificate {
+            width: 100%;
+            height: 520px;
+            border: 1px solid #e1e5e9;
+            background: #fff;
+        }
+        
+        .award-card h3 {
+            color: var(--mck-deep-blue);
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            margin-top: 20px;
+        }
+        
+        .award-card p {
+            color: var(--mck-text-muted);
+            font-size: .85rem;
+            margin-top: 8px;
+        }
+        
+        .award-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: var(--mck-electric-blue);
+            font-size: .82rem;
+            font-weight: 700;
+        }
+        
+        .award-link:hover {
+            color: var(--mck-deep-blue);
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 600px) {
+            .award-card {
+                padding: 15px;
+            }
+        
+            .award-certificate {
+                height: 400px;
+            }
+        }
+
+
+
+        /* PROJECT INSIGHTS */
+        
+        .insights-section {
+            background: #fff;
+        }
+        
+        .insights-panel {
+            display: grid;
+            gap: 12px;
+        }
+        
+        /* INDIVIDUAL INSIGHT */
+        
+        .insight-item {
+            overflow: hidden;
+        }
+        
+        /* INSIGHT HEADER */
+        
+        .insight-header {
+            position: relative;
+            display: grid;
+            grid-template-columns: 52px 3px 1fr;
+            align-items: center;
+            gap: 22px;
+            width: 100%;
+            padding: 22px 30px;
+            border: 1px solid #e3e8ed;
+            background: #fff;
+            text-align: left;
+            cursor: pointer;
+            transition: background .3s ease,
+                        border-color .3s ease;
+        }
+        
+        .insight-header:hover,
+        .insight-item.active .insight-header {
+            background: #f8fafc;
+            border-color: #cbdbea;
+        }
+        
+        /* NUMBER CIRCLE */
+        
+        .insight-number {
+            display: grid;
+            place-items: center;
+            width: 46px;
+            height: 46px;
+            border: 1px solid #d6e0e9;
+            border-radius: 50%;
+            background: white;
+            color: var(--mck-electric-blue);
+            font-size: .78rem;
+            font-weight: 700;
+            transition: all .3s ease;
+        }
+        
+        .insight-item:hover .insight-number,
+        .insight-item.active .insight-number {
+            border-color: var(--mck-electric-blue);
+            background: var(--mck-electric-blue);
+            color: white;
+        }
+        
+        /* VERTICAL ACCENT LINE */
+        
+        .insight-accent {
+            position: relative;
+            display: block;
+            align-self: stretch;
+            min-height: 42px;
+            width: 3px;
+            background: #e1e6eb;
+            overflow: hidden;
+        }
+        
+        .insight-accent::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: #e5c84b;
+            transform: scaleY(0);
+            transform-origin: top;
+            transition: transform .45s ease;
+        }
+        
+        /* INSIGHT TITLE */
+        
+        .insight-content {
+            min-width: 0;
+        }
+        
+        .insight-content h3 {
+            margin: 0;
+            color: var(--mck-deep-blue);
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            font-weight: 700;
+            line-height: 1.5;
+        }
+        
+        /* DESCRIPTION PANEL */
+
+        .insight-description {
+            display: grid;
+            grid-template-rows: 0fr;
+            opacity: 0;
+            background: #eaf3fa;
+            transition: grid-template-rows .4s ease,
+                        opacity .3s ease;
+        }
+        
+        .insight-description-inner {
+            min-height: 0;
+            overflow: hidden;
+            padding: 0 35px;
+        }
+        
+        /* FINDING AND RECOMMENDATION BLOCKS */
+        
+        .insight-detail-group {
+            padding: 22px 0;
+        }
+        
+        .insight-detail-label {
+            display: inline-block;
+            margin-bottom: 10px;
+            color: var(--mck-electric-blue);
+            font-size: .72rem;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+        }
+        
+        .insight-detail-group p {
+            margin: 0;
+            padding: 0;
+            color: #35495c;
+            font-size: .9rem;
+            line-height: 1.9;
+            text-align: justify;
+        }
+        
+        /* RECOMMENDATION SEPARATION */
+        
+        .insight-detail-group.recommendation {
+            border-top: 1px solid #cbdbea;
+            padding-top: 20px;
+        }
+        
+        .insight-detail-group.recommendation
+        .insight-detail-label {
+            color: #a17b16;
+        }
+        
+        /* HOVER AND ACTIVE STATES */
+        
+        .insight-item:hover .insight-accent::after,
+        .insight-item.active .insight-accent::after {
+            transform: scaleY(1);
+        }
+        
+        .insight-item:hover .insight-description,
+        .insight-item.active .insight-description {
+            grid-template-rows: 1fr;
+            opacity: 1;
+        }
+        
+        /* MOBILE */
+        
+        @media (max-width: 600px) {
+        
+            .insight-header {
+                grid-template-columns: 42px 3px 1fr;
+                gap: 13px;
+                padding: 18px;
+            }
+        
+            .insight-number {
+                width: 38px;
+                height: 38px;
+                font-size: .7rem;
+            }
+        
+            .insight-content h3 {
+                font-size: 1rem;
+            }
+        
+            .insight-description-inner {
+                padding: 0 20px;
+            }
+        
+            .insight-detail-group {
+                padding: 18px 0;
+            }
+        
+            .insight-detail-group p {
+                font-size: .82rem;
+                line-height: 1.8;
+                text-align: left;
+            }
+        
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .insight-header,
+            .insight-number,
+            .insight-accent::after,
+            .insight-description,
+            .insight-detail-group,
+            .insight-detail-group p {
+                transition: none;
+            }
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: var(--mck-deep-blue);
+            color: white;
+            padding: 45px 0;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .footer-logo {
+            font-family: var(--font-serif);
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+
+        .footer-logo span {
+            color: #75b6e5;
+        }
+
+        .footer-content p {
+            color: #d1dce7;
+            font-size: .82rem;
+        }
+
+        .back-top {
+            font-size: .85rem;
+            color: white;
+        }
+
+        .back-top:hover {
+            color: #75b6e5;
+        }
+
+        /* RESPONSIVE */
+        
+       @media (max-width: 850px) {
+            .project-hero-visual {
+                width: 55%;
+                height: 300px;
+                top: 100px;
+                right: 24px;
+                opacity: 0.55;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .project-hero-visual {
+                width: 75%;
+                height: 220px;
+                top: 110px;
+                right: 24px;
+                opacity: 0.35;
+            }
+        }
+        
+        @media (max-width: 800px) {
+            .overview-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .project-meta {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .meta-item:nth-child(2) {
+                border-right: none;
+            }
+
+            .meta-item:nth-child(-n+2) {
+                border-bottom: 1px solid #e4e8ed;
+            }
+
+            .indicator-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .nav-container {
+                height: 70px;
+            }
+
+            .nav-links {
+                gap: 13px;
+            }
+
+            .nav-links a {
+                font-size: .75rem;
+            }
+
+            .nav-links li:nth-child(3) {
+                display: none;
+            }
+
+            .logo {
+                font-size: 1.4rem;
+            }
+
+            .project-hero {
+                padding-top: 120px;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+
+            .indicator-grid,
+            .process-grid,
+            .finding-grid,
+            .recognition-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="container nav-container">
+        <a href="/#home" class="logo">DE<span>C</span>K<span>ode</span></a>
+
+        <ul class="nav-links">
+            <li><a href="/#home">Home</a></li>
+            <li><a href="/#projects" class="nav-cta">Projects</a></li>
+            <li><a href="/#about">About</a></li>
+            <li><a href="/#contact">Connect</a></li>
+        </ul>
+    </div>
+</header>
+
+<main>
+
+    <!-- PROJECT HERO -->
+
+    
+<!-- PROJECT HERO -->
+
+<section class="project-hero">
+    <div class="container">
+
+        <div class="breadcrumb">
+            <a href="/#projects">Projects</a> / Global Energy Progress Monitor
+        </div>
+
+        <!-- BACKGROUND ANIMATION -->
+        <div class="project-hero-visual" aria-hidden="true">
+            <video
+                class="hero-animation"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+            >
+                <source src="animation.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <!-- ORIGINAL PROJECT INTRODUCTION -->
+        <span class="project-label">FEATURED CASE STUDY / 01</span>
+
+        <h1>Global Energy<br>Progress Monitor</h1>
+
+        <p class="project-subtitle">
+            SUSTAINABLE DEVELOPMENT GOAL 7: AFFORDABLE AND CLEAN ENERGY
+        </p>
+
+        <p class="hero-description">
+            An analytical Power BI dashboard exploring global progress toward affordable,
+            reliable, sustainable, and modern energy for all.
+            The project examines key energy indicators and translates complex datasets
+            into meaningful visual insights.
+        </p>
+
+        <div class="project-tags">
+            <span class="tag">Microsoft Power BI</span>
+            <span class="tag">Power Query</span>
+            <span class="tag">DAX</span>
+            <span class="tag">Data Modeling</span>
+            <span class="tag">Data Visualization</span>
+        </div>
+
+        <!-- PROJECT INFORMATION -->
+        <div class="project-meta">
+            <div class="meta-item">
+                <span class="meta-label">Platform</span>
+                <span class="meta-value">Microsoft Power BI</span>
+            </div>
+
+            <div class="meta-item">
+                <span class="meta-label">Data Period</span>
+                <span class="meta-value">2000–2021</span>
+            </div>
+
+            <div class="meta-item">
+                <span class="meta-label">Focus</span>
+                <span class="meta-value">United Nations Sustainable Development Goal 7</span>
+            </div>
+
+            <div class="meta-item">
+                <span class="meta-label">Recognition</span>
+                <span class="meta-value">Outstanding Dashboard Project</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+    <!-- DASHBOARD PREVIEW -->
+
+    <section class="dashboard-section">
+        <div class="container">
+
+            <p class="eyebrow">01 / Dashboard Preview</p>
+
+            <h2 class="section-title">A Global View of Energy Progress</h2>
+
+            <p class="section-intro">
+                The dashboard brings together key indicators under
+                Sustainable Development Goal 7, providing an overview
+                of global progress and performance over time.
+            </p>
+
+          
+            <div class="dashboard-frame">
+                <a href="../projects/global-energy-dashboard.png"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="View full-size Global Energy Progress Monitor dashboard">
+            
+                    <img
+                        src="../projects/global-energy-dashboard.png"
+                        alt="Global Energy Progress Monitor dashboard overview"
+                    >
+            
+                </a>
+            </div>
+            
+            <p class="image-caption">
+                Global Energy Progress Monitor – Overview Dashboard
+            </p>
+
+
+        </div>
+    </section>
+
+    <!-- PROJECT OVERVIEW -->
+
+    <section class="overview-section" id="project-overview">
+        <div class="container">
+    
+            <div class="overview-layout">
+    
+                <!-- LEFT: PROJECT INTRODUCTION -->
+    
+                <div class="overview-text">
+    
+                    <p class="eyebrow">02 / Project Overview</p>
+    
+                    <h2 class="section-title">
+                        Understanding the Energy Transition
+                    </h2>
+    
+                    <p>
+                        Access to affordable and clean energy remains
+                        an important factor in sustainable development.
+                        Monitoring progress requires examining multiple
+                        indicators across countries and time periods.
+                    </p>
+    
+                    <p>
+                        This project consolidates energy-related indicators
+                        into an interactive Power BI dashboard to explore
+                        progress across electricity access, renewable
+                        energy, energy efficiency, and financial support.
+                    </p>
+    
+                    <p>
+                        The analysis aims to make complex information
+                        easier to interpret through structured data,
+                        meaningful comparisons, and effective visualization.
+                    </p>
+    
+                    <div class="overview-kicker">
+                        Three Core Analytical Objectives
+                    </div>
+    
+                </div>
+    
+                <!-- RIGHT: INTERACTIVE OBJECTIVES -->
+    
+                <div class="objective-explorer" id="objectiveExplorer">
+    
+                    <div class="objective-heading">
+                        <span>Explore The Objectives</span>
+                        <span class="objective-count" id="objectiveCount">
+                            01 / 03
+                        </span>
+                    </div>
+    
+                    <div class="objective-options">
+    
+                        <button
+                            class="objective-option active"
+                            type="button"
+                            data-objective="0"
+                            aria-pressed="true"
+                        >
+                            <span class="objective-option-number">01</span>
+    
+                            <span class="objective-option-text">
+                                <strong>To provide overview of key energy indicators</strong>
+                                <span>Five key SDG 7 indicators.</span>
+                            </span>
+    
+                            <span class="objective-option-arrow">→</span>
+                        </button>
+    
+                        <button
+                            class="objective-option"
+                            type="button"
+                            data-objective="1"
+                            aria-pressed="false"
+                        >
+                            <span class="objective-option-number">02</span>
+    
+                            <span class="objective-option-text">
+                                <strong>To monitor global progress towards SDG 7 goals</strong>
+                                <span>Explore performance across countries.</span>
+                            </span>
+    
+                            <span class="objective-option-arrow">→</span>
+                        </button>
+    
+                        <button
+                            class="objective-option"
+                            type="button"
+                            data-objective="2"
+                            aria-pressed="false"
+                        >
+                            <span class="objective-option-number">03</span>
+    
+                            <span class="objective-option-text">
+                                <strong>To translate data into insights</strong>
+                                <span>Trends, gaps, and areas for improvement.</span>
+                            </span>
+    
+                            <span class="objective-option-arrow">→</span>
+                        </button>
+    
+                    </div>
+    
+                    <!-- DYNAMIC OBJECTIVE DETAIL -->
+    
+                    <div
+                        class="objective-detail"
+                        id="objectiveDetail"
+                        aria-live="polite"
+                        aria-atomic="true"
+                    >
+    
+                        <div class="objective-detail-top">
+                            <span
+                                class="objective-detail-label"
+                                id="objectiveDetailLabel"
+                            >
+                                OBJECTIVE 01
+                            </span>
+    
+                            <span
+                                class="objective-detail-index"
+                                id="objectiveDetailIndex"
+                            >
+                                01 — 03
+                            </span>
+                        </div>
+    
+                        <h3 id="objectiveDetailTitle">
+                            Key Performance Indicator
+                        </h3>
+    
+                        <p id="objectiveDetailDescription">
+                            Provide a high-level overview of five key 
+                            SDG 7 indicators covering electricity access, 
+                            renewable energy adoption, energy efficiency, 
+                            international financial flows for clean energy, 
+                            and installed renewable electricity-generating capacity per capita.
+                        </p>
+    
+                        <div class="objective-detail-bottom">
+    
+                            <span id="objectiveDetailCategory">
+                                Data Consolidation
+                            </span>
+    
+                            <div class="objective-progress" id="objectiveProgress">
+                                <span class="active"></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+    
+                        </div>
+    
+                    </div>
+    
+                </div>
+    
+            </div>
+    
+        </div>
+    </section>
+    
+    <!-- SDG TARGET TIMELINE -->
+    
+    <section style="background: var(--mck-bg-light);">
+        <div class="container">
+    
+            <p class="eyebrow">03 / Analytical Scope</p>
+    
+            <h2 class="section-title">What the Dashboard Measures</h2>
+    
+            <p class="section-intro">
+                Explore five key performance indicators aligned with
+                the United Nations Sustainable Development Goal 7.
+                Select a target to discover what the dashboard measures.
+            </p>
+    
+            <div class="target-explorer" id="targetExplorer">
+    
+                <!-- VERTICAL TARGET TIMELINE -->
+    
+                <div class="target-list" id="targetList">
+    
+                    <!-- TARGET 7.1 -->
+    
+                    <button class="target-item" type="button"
+                        data-target="0">
+    
+                        <span class="target-circle">7.1</span>
+    
+                        <span class="target-label">
+                            <strong>By 2030, ensure universal access to affordable, 
+                                reliable and modern energy services.</strong>
+                            <span>
+                                Proportion of population with access to electricity.
+                            </span>
+                        </span>
+    
+                    </button>
+    
+                    <!-- TARGET 7.2 -->
+    
+                    <button class="target-item" type="button"
+                        data-target="1">
+    
+                        <span class="target-circle">7.2</span>
+    
+                        <span class="target-label">
+                            <strong>By 2030, increase substantially the share of 
+                                renewable energy in the global energy mix.</strong>
+                            <span>
+                               Renewable energy share in the total final energy consumption.
+                            </span>
+                        </span>
+    
+                    </button>
+    
+                    <!-- TARGET 7.3 -->
+    
+                    <button class="target-item" type="button"
+                        data-target="2">
+    
+                        <span class="target-circle">7.3</span>
+    
+                        <span class="target-label">
+                            <strong>By 2030, double the global rate of 
+                                improvement in energy efficiency.</strong>
+                            <span>
+                               Energy intensity measured in terms of primary energy and GDP.
+                            </span>
+                        </span>
+    
+                    </button>
+    
+                    <!-- TARGET 7.a -->
+    
+                    <button class="target-item" type="button"
+                        data-target="3">
+    
+                        <span class="target-circle">7.a</span>
+    
+                        <span class="target-label">
+                            <strong>By 2030, enhance international cooperation to 
+                                facilitate access to clean energy research and technology.</strong>
+                            <span>
+                                International financial flows to developing 
+                                countries in support of clean energy research and development.
+                            </span>
+                        </span>
+    
+                    </button>
+    
+                    <!-- TARGET 7.b -->
+    
+                    <button class="target-item" type="button"
+                        data-target="4">
+    
+                        <span class="target-circle">7.b</span>
+    
+                        <span class="target-label">
+                            <strong>By 2030, expand infrastructure and upgrade technology for 
+                                supplying modern and sustainable energy services for all in 
+                                developing countries.</strong>
+                            <span>
+                                Installed renewable energy-generating capacity 
+                                in developing and developed countries (in watts per capita).
+                            </span>
+                        </span>
+    
+                    </button>
+    
+                </div>
+    
+                <!-- SELECTED TARGET INFORMATION -->
+    
+                <div class="target-detail" id="targetDetail">
+    
+                    <div class="target-detail-image">
+                        <img id="targetImage" src="" alt="">
+                    </div>
+    
+                    <div class="target-detail-info">
+    
+                        <span class="target-detail-label"
+                            id="targetDetailLabel">
+                        </span>
+    
+                        <h3 id="targetDetailTitle"></h3>
+    
+                        <p id="targetDetailDescription"></p>
+    
+                    </div>
+    
+                </div>
+    
+            </div>
+    
+        </div>
+    </section>
+
+    <!-- DATA PROCESS -->
+    
+    <section id="analysis-process">
+        <div class="container">
+    
+            <p class="eyebrow">04 / Behind the Analysis</p>
+    
+            <h2 class="section-title">From Raw Data to Structured Insights</h2>
+    
+            <p class="section-intro">
+                Follow the analytical workflow, from the original datasets
+                through data preparation, modeling, and measure development
+                to the final interactive dashboard. Select each image to
+                view a larger preview and its corresponding activities.
+            </p>
+    
+            <div class="process-flow" id="processFlow">
+    
+                <!-- STEP 01: RAW DATA -->
+    
+                <div class="process-card active">
+    
+                    <div class="process-step">
+                        <span class="process-number">01</span>
+                        <span class="process-summary">Source</span>
+                    </div>
+    
+                    <button
+                        class="process-image-button"
+                        type="button"
+                        data-modal-image="../projects/global-energy-raw-data.png"
+                        data-modal-title="Raw Data"
+                        data-modal-description="The original energy-related datasets used as the starting point for the analysis."
+                        data-modal-points="Review the source datasets and available indicators|Identify the relevant fields and reporting periods|Prepare the source data for the next analytical stage"
+                        aria-label="View raw data stage"
+                    >
+                        <img
+                            src="../projects/global-energy-raw-data.png"
+                            alt="Original energy dataset"
+                            loading="lazy"
+                        >
+                    </button>
+    
+                    <h3>Raw Data</h3>
+    
+                    <p>
+                        Reviewing the original datasets and identifying
+                        the information relevant to the five SDG 7 indicators.
+                    </p>
+    
+                    <div class="process-details">
+                        <strong>Key Activities</strong>
+                        <ul>
+                            <li>Review source datasets</li>
+                            <li>Identify relevant indicators</li>
+                            <li>Examine available data fields</li>
+                        </ul>
+                    </div>
+    
+                </div>
+    
+                <!-- STEP 02: DATA PREPARATION -->
+    
+                <div class="process-card">
+    
+                    <div class="process-step">
+                        <span class="process-number">02</span>
+                        <span class="process-summary">Prepare</span>
+                    </div>
+    
+                    <button
+                        class="process-image-button"
+                        type="button"
+                        data-modal-image="../projects/power-query.png"
+                        data-modal-title="Data Preparation"
+                        data-modal-description="Preparing and transforming the source datasets using Power Query."
+                        data-modal-points="Transform source data using Power Query|Prepare relevant columns and data types|Organize the data for analytical use"
+                        aria-label="View data preparation stage"
+                    >
+                        <img
+                            src="../projects/power-query.png"
+                            alt="Power Query data preparation"
+                            loading="lazy"
+                        >
+                    </button>
+    
+                    <h3>Data Preparation</h3>
+    
+                    <p>
+                        Preparing and transforming source datasets
+                        using Power Query to support consistent analysis.
+                    </p>
+    
+                     <div class="process-details">
+                        <strong>Key Activities</strong>
+                        <ul>
+                            <li>Transform source data</li>
+                            <li>Prepare columns and data types</li>
+                            <li>Organize analytical tables</li>
+                        </ul>
+                    </div>
+    
+                </div>
+    
+                <!-- STEP 03: DATA MODELING -->
+    
+                <div class="process-card">
+    
+                    <div class="process-step">
+                        <span class="process-number">03</span>
+                        <span class="process-summary">Structure</span>
+                    </div>
+    
+                    <button
+                        class="process-image-button"
+                        type="button"
+                        data-modal-image="../projects/data-model.png"
+                        data-modal-title="Data Modeling"
+                        data-modal-description="Structuring the prepared data in Power BI using a star-schema approach."
+                        data-modal-points="Organize the fact and dimension tables|Establish relationships between relevant tables|Create a structure for analysis and reporting"
+                        aria-label="View data modeling stage"
+                    >
+                        <img
+                            src="../projects/data-model.png"
+                            alt="Power BI data model and relationships"
+                            loading="lazy"
+                        >
+                    </button>
+    
+                    <h3>Data Modeling</h3>
+    
+                    <p>
+                        Organizing the analytical dataset using a
+                        star-schema structure and relevant table relationships.
+                    </p>
+    
+                    <div class="process-details">
+                        <strong>Key Activities</strong>
+                        <ul>
+                            <li>Organize fact and dimension tables</li>
+                            <li>Establish table relationships</li>
+                            <li>Structure the analytical model</li>
+                        </ul>
+                    </div>
+    
+                </div>
+    
+                <!-- STEP 04: MEASURE DEVELOPMENT -->
+    
+                <div class="process-card">
+    
+                    <div class="process-step">
+                        <span class="process-number">04</span>
+                        <span class="process-summary">Calculate</span>
+                    </div>
+    
+                    <button
+                        class="process-image-button"
+                        type="button"
+                        data-modal-image="../projects/dax-sample.png"
+                        data-modal-title="Measure Development"
+                        data-modal-description="Developing Data Analysis Expressions (DAX) measures to calculate key indicators and support analytical reporting."
+                        data-modal-points="Develop DAX measures for the dashboard|Calculate key performance indicators|Support indicator comparisons and reporting"
+                        aria-label="View measure development stage"
+                    >
+                        <img
+                            src="../projects/dax-sample.png"
+                            alt="Power BI DAX measures"
+                            loading="lazy"
+                        >
+                    </button>
+    
+                    <h3>Measure Development</h3>
+    
+                    <p>
+                        Developing DAX measures and calculations
+                        to support key performance indicators and reporting.
+                    </p>
+    
+                    <div class="process-details">
+                        <strong>Key Activities</strong>
+                        <ul>
+                            <li>Develop DAX measures</li>
+                            <li>Calculate key indicators</li>
+                            <li>Support analytical reporting</li>
+                        </ul>
+                    </div>
+    
+                </div>
+    
+                <!-- STEP 05: DATA VISUALIZATION -->
+    
+                <div class="process-card">
+    
+                    <div class="process-step">
+                        <span class="process-number">05</span>
+                        <span class="process-summary">Visualize</span>
+                    </div>
+    
+                    <button
+                        class="process-image-button"
+                        type="button"
+                        data-modal-image="../projects/chart-2.png"
+                        data-modal-title="Data Visualization"
+                        data-modal-description="Developing visual elements to communicate energy indicators, comparisons, and trends."
+                        data-modal-points="Select suitable visualizations for the indicators|Present comparisons and trends|Organize dashboard elements for clear interpretation"
+                        aria-label="View data visualization stage"
+                    >
+                        <img
+                            src="../projects/chart-2.png"
+                            alt="Power BI dashboard visualizations"
+                            loading="lazy"
+                        >
+                    </button>
+    
+                    <h3>Data Visualization</h3>
+    
+                    <p>
+                        Designing visual elements to communicate
+                        patterns, comparisons, and performance across indicators.
+                    </p>
+    
+                    <div class="process-details">
+                        <strong>Key Activities</strong>
+                        <ul>
+                            <li>Select suitable visualizations</li>
+                            <li>Present patterns and comparisons</li>
+                            <li>Organize the dashboard layout</li>
+                        </ul>
+                    </div>
+    
+                </div>
+    
+                <!-- STEP 06: FINAL DASHBOARD -->
+    
+                <div class="process-card">
+    
+                    <div class="process-step">
+                        <span class="process-number">06</span>
+                        <span class="process-summary">Present</span>
+                    </div>
+    
+                    <button
+                        class="process-image-button"
+                        type="button"
+                        data-modal-image="../projects/global-energy-dashboard.png"
+                        data-modal-title="Global Energy Progress Monitor"
+                        data-modal-heading="Dashboard Insights"
+                        data-modal-description="The completed dashboard overview bringing together five key indicators to examine global progress toward Sustainable Development Goal 7."
+                        data-modal-points="Explore electricity access across countries|Examine renewable energy and energy efficiency indicators|Review international financial flows for clean energy|Compare installed renewable electricity capacity per capita"
+                        aria-label="View final Global Energy Progress Monitor dashboard"
+                    >
+                        <img
+                            src="../projects/global-energy-dashboard.png"
+                            alt="Global Energy Progress Monitor final dashboard"
+                            loading="lazy"
+                        >
+                    </button>
+    
+                    <h3>Dashboard Output</h3>
+    
+                    <p>
+                        Bringing the prepared data, analytical measures,
+                        and visualizations together in the final dashboard.
+                    </p>
+    
+                    <div class="process-details">
+                        <strong>What the Dashboard Presents</strong>
+                        <ul>
+                            <li>Five key SDG 7 indicators</li>
+                            <li>Country-level comparisons</li>
+                            <li>Energy progress over time</li>
+                        </ul>
+                    </div>
+    
+                </div>
+    
+            </div>
+    
+        </div>
+    </section>
+
+
+    <!-- PROJECT INSIGHTS -->
+    
+    <section class="insights-section">
+        <div class="container">
+    
+            <p class="eyebrow">05 / Project Insights &amp; Recommendations</p>
+    
+            <h2 class="section-title">
+                Data Findings to Actionable Insights
+            </h2>
+    
+            <p class="section-intro">
+                Key findings from the analysis of global energy indicators, 
+                revealing progress, disparities, and opportunities for improvement, 
+                alongside recommendations for addressing identified gaps.
+            </p>
+    
+            <div class="insights-panel">
+    
+                <!-- INSIGHT 01 -->
+    
+                <div class="insight-item">
+    
+                    <button class="insight-header" type="button"
+                        aria-expanded="false">
+    
+                        <span class="insight-number">01</span>
+    
+                        <span class="insight-accent"></span>
+    
+                        <span class="insight-content">
+                            <h3>
+                                Progress Does Not Guarantee Universal Electricity Access
+                            </h3>
+                        </span>
+    
+                    </button>
+    
+                    <div class="insight-description">
+                        <div class="insight-description-inner">
+                    
+                            <div class="insight-detail-group">
+                                <span class="insight-detail-label">KEY FINDING</span>
+                    
+                                <p>
+                                    The line chart shows sustained long-term growth in
+                                    electricity access, particularly in the later years.
+                                    However, only 57.6% of countries achieved 100% access
+                                    across all areas. This indicates that global progress
+                                    has not yet translated into universal access.
+                                </p>
+                            </div>
+                    
+                            <div class="insight-detail-group recommendation">
+                                <span class="insight-detail-label">RECOMMENDED ACTION</span>
+                    
+                                <p>
+                                    Prioritize underserved communities and countries
+                                    with remaining electricity access gaps to help
+                                    advance universal electricity access.
+                                </p>
+                            </div>
+                    
+                        </div>
+                    </div>
+    
+                </div>
+    
+                <!-- INSIGHT 02 -->
+    
+                <div class="insight-item">
+    
+                    <button class="insight-header" type="button"
+                        aria-expanded="false">
+    
+                        <span class="insight-number">02</span>
+    
+                        <span class="insight-accent"></span>
+    
+                        <span class="insight-content">
+                            <h3>
+                                Clean Energy Progress Remains Uneven
+                            </h3>
+                        </span>
+    
+                    </button>
+    
+                    <div class="insight-description">
+                        <div class="insight-description-inner">
+                    
+                            <div class="insight-detail-group">
+                                <span class="insight-detail-label">KEY FINDING</span>
+                    
+                                <p>
+                                    Fewer than half of countries meet the dashboard's
+                                    benchmarks for renewable energy adoption and energy
+                                    efficiency. Meanwhile, high renewable electricity-
+                                    generating capacity per capita, as seen in Iceland
+                                    and Norway, does not necessarily indicate universal
+                                    or affordable electricity access.
+                                </p>
+                            </div>
+                    
+                            <div class="insight-detail-group recommendation">
+                                <span class="insight-detail-label">RECOMMENDED ACTION</span>
+                    
+                                <p>
+                                    Continue expanding clean-energy adoption, improving
+                                    energy efficiency, and addressing gaps in
+                                    electricity access.
+                                </p>
+                            </div>
+                    
+                        </div>
+                    </div>
+    
+                </div>
+    
+                <!-- INSIGHT 03 -->
+    
+                <div class="insight-item">
+    
+                    <button class="insight-header" type="button"
+                        aria-expanded="false">
+    
+                        <span class="insight-number">03</span>
+    
+                        <span class="insight-accent"></span>
+    
+                        <span class="insight-content">
+                            <h3>
+                                Financial Support Should Be Examined Alongside Energy Needs
+                            </h3>
+                        </span>
+    
+                    </button>
+    
+                    <div class="insight-description">
+                        <div class="insight-description-inner">
+                    
+                            <div class="insight-detail-group">
+                                <span class="insight-detail-label">KEY FINDING</span>
+                    
+                                <p>
+                                    The clean-energy financial-flow chart identifies
+                                    major funding recipients, while the electricity-
+                                    access table highlights countries with substantial
+                                    access gaps. Comparing these indicators can help
+                                    identify where financial support and electrification
+                                    needs may not align.
+                                </p>
+                            </div>
+                    
+                            <div class="insight-detail-group recommendation">
+                                <span class="insight-detail-label">RECOMMENDED ACTION</span>
+                    
+                                <p>
+                                    Further assess funding allocation alongside
+                                    country-level energy needs to help direct support
+                                    toward underserved areas.
+                                </p>
+                            </div>
+                    
+                        </div>
+                    </div>
+    
+            </div>
+    
+        </div>
+    </section>
+
+    <!-- RECOGNITION -->
+    
+    <section class="recognition-section">
+        <div class="container">
+    
+            <p class="eyebrow">06 / Recognition</p>
+    
+            <h2 class="section-title">Recognizing Analytical Excellence</h2>
+    
+            <p class="section-intro">
+                Recognition received through the DataSense Analytics
+                Power BI Masterclass and related professional learning.
+            </p>
+    
+            <div class="recognition-grid">
+    
+                <div class="award-card">
+    
+                    <iframe
+                        class="award-certificate"
+                        src="../projects/cert.pdf"
+                        title="Certificate of Recognition"
+                        loading="lazy"
+                    ></iframe>
+    
+                    <h3>Certificate of Recognition</h3>
+    
+                    <p>
+                        Recognition for achievement in the Global Energy
+                        Progress Monitor project and analytical work.
+                    </p>
+    
+                    <a
+                        class="award-link"
+                        href="../projects/cert.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        View Full Certificate →
+                    </a>
+    
+                </div>
+    
+            </div>
+    
+        </div>
+    </section>
+
+
+</main>
+
+<footer>
+    <div class="container footer-content">
+
+        <div>
+            <div class="footer-logo">DE<span>C</span>K<span>ode</span></div>
+            <p>Designed with purpose. Driven by insight.</p>
+        </div>
+
+        <a href="/#projects" class="back-top">
+            ← Back to Projects
+        </a>
+
+    </div>
+</footer>
+
+    <!-- IMAGE PREVIEW MODAL -->
+    
+    <div
+        class="image-modal"
+        id="imageModal"
+        aria-hidden="true"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+    >
+        <div class="image-modal-content">
+    
+            <button
+                class="image-modal-close"
+                id="closeImageModal"
+                type="button"
+                aria-label="Close image preview"
+            >
+                &times;
+            </button>
+    
+            <img
+                class="image-modal-image"
+                id="modalImage"
+                src=""
+                alt=""
+            >
+    
+            <h3 id="modalTitle"></h3>
+    
+            <p
+                class="image-modal-description"
+                id="modalDescription"
+            ></p>
+    
+            <p class="eyebrow" id="modalPointsHeading">
+                Key Activities
+            </p>
+    
+            <ul class="image-modal-list" id="modalPoints"></ul>
+    
+        </div>
+    </div>
+
+    <!-- PROCESS WORKFLOW AND IMAGE MODAL -->
+    
+    <script>
+
+               
+        // PROJECT INSIGHTS INTERACTION
+        
+        const insightItems = document.querySelectorAll(".insight-item");
+        
+        insightItems.forEach((item) => {
+        
+            const header = item.querySelector(".insight-header");
+        
+            header.addEventListener("click", () => {
+        
+                const isActive = item.classList.contains("active");
+        
+                // Close all other insights
+                insightItems.forEach((otherItem) => {
+        
+                    otherItem.classList.remove("active");
+        
+                    otherItem.querySelector(".insight-header")
+                        .setAttribute("aria-expanded", "false");
+        
+                });
+        
+                // Toggle the selected insight
+                if (!isActive) {
+        
+                    item.classList.add("active");
+        
+                    header.setAttribute("aria-expanded", "true");
+        
+                }
+        
+            });
+        
+        });
+        
+
+
+        
+        const processCards = document.querySelectorAll(".process-card");
+        const processFlow = document.getElementById("processFlow");
+    
+        function activateProcess(index) {
+            processCards.forEach((card, i) => {
+                card.classList.toggle("active", i === index);
+            });
+    
+            const progress = (index / (processCards.length - 1)) * 86;
+    
+            processFlow.style.setProperty("--progress", progress + "%");
+        }
+    
+            processCards.forEach((card, index) => {
+                card.addEventListener("mouseenter", () => activateProcess(index));
+            });
+    
+        // IMAGE MODAL
+    
+        const imageModal = document.getElementById("imageModal");
+        const modalImage = document.getElementById("modalImage");
+        const modalTitle = document.getElementById("modalTitle");
+        const modalDescription = document.getElementById("modalDescription");
+        const modalPoints = document.getElementById("modalPoints");
+        const modalPointsHeading = document.getElementById("modalPointsHeading");
+        const closeImageModal = document.getElementById("closeImageModal");
+    
+        let previousFocus = null;
+    
+        function openImageModal(button) {
+            previousFocus = document.activeElement;
+    
+            modalImage.src = button.dataset.modalImage;
+            modalImage.alt = button.dataset.modalTitle || "Project image";
+    
+            modalTitle.textContent = button.dataset.modalTitle || "";
+            modalDescription.textContent =
+                button.dataset.modalDescription || "";
+    
+            modalPointsHeading.textContent =
+                button.dataset.modalHeading || "Key Activities";
+    
+            modalPoints.innerHTML = "";
+    
+            const points = (button.dataset.modalPoints || "")
+                .split("|")
+                .filter(point => point.trim() !== "");
+    
+            points.forEach(point => {
+                const li = document.createElement("li");
+                li.textContent = point;
+                modalPoints.appendChild(li);
+            });
+    
+            imageModal.classList.add("open");
+            imageModal.setAttribute("aria-hidden", "false");
+            document.body.style.overflow = "hidden";
+    
+            closeImageModal.focus();
+        }
+    
+        function closeModal() {
+            imageModal.classList.remove("open");
+            imageModal.setAttribute("aria-hidden", "true");
+        
+            document.body.style.overflow = "";
+            modalImage.src = "";
+        
+            // Remove the active state after closing the preview
+            processCards.forEach(card => {
+                card.classList.remove("active");
+            });
+        
+            processFlow.style.setProperty("--progress", "0%");
+        
+            if (previousFocus) {
+                previousFocus.focus();
+            }
+        }
+    
+        document.querySelectorAll("[data-modal-image]").forEach(button => {
+            button.addEventListener("click", () => {
+                openImageModal(button);
+            });
+        });
+    
+        closeImageModal.addEventListener("click", closeModal);
+    
+        imageModal.addEventListener("click", event => {
+            if (event.target === imageModal) {
+                closeModal();
+            }
+        });
+    
+        document.addEventListener("keydown", event => {
+            if (
+                event.key === "Escape" &&
+                imageModal.classList.contains("open")
+            ) {
+                closeModal();
+            }
+        });
+        
+        // SDG TARGET TIMELINE INTERACTION
+        
+        const targetExplorer = document.getElementById("targetExplorer");
+        const targetList = document.getElementById("targetList");
+        const targetItems = document.querySelectorAll(".target-item");
+        
+        const targetDetail = document.getElementById("targetDetail");
+        const targetImage = document.getElementById("targetImage");
+        const targetDetailLabel = document.getElementById("targetDetailLabel");
+        const targetDetailTitle = document.getElementById("targetDetailTitle");
+        const targetDetailDescription = document.getElementById("targetDetailDescription");
+        
+        // KPI INFORMATION
+        
+        const targetData = [
+            {
+                label: "TARGET 7.1",
+                title: "100% Electricity Access (%)",
+                image: "../projects/kpi-1.png",
+                description:
+                    "Measures the percentage of countries achieving universal access to electricity, highlighting global progress toward reliable and modern energy access."
+            },
+            {
+                label: "TARGET 7.2",
+                title: "At Least 25% Renewable Energy Share (%)",
+                image: "../projects/kpi-2.png",
+                description:
+                    "Measures the percentage of countries achieving at least 25% renewable energy in their total final energy consumption."
+            },
+            {
+                label: "TARGET 7.3",
+                title: "At Least 2.6% Energy Intensity Reduction (%)",
+                image: "../projects/kpi-3.png",
+                description:
+                    "Measures the percentage of countries achieving at least a 2.6% reduction in energy intensity, reflecting improvements in energy efficiency."
+            },
+            {
+                label: "TARGET 7.a",
+                title: "International Financial Flows",
+                image: "../projects/kpi-4.png",
+                description:
+                    "Measures international financial flows supporting clean energy, providing an overview of financial support for sustainable energy development."
+            },
+            {
+                label: "TARGET 7.b",
+                title: "Global Renewable Capacity per Capita",
+                image: "../projects/kpi-5.png",
+                description:
+                    "Measures installed renewable electricity capacity relative to population, allowing comparisons of renewable energy capacity across countries."
+            }
+        ];
+        
+        // ACTIVATE SELECTED TARGET
+        
+         function activateTarget(index) {
+        
+            const selectedTarget = targetData[index];
+            const selectedItem = targetItems[index];
+        
+            // Move the information card immediately below the selected target
+            selectedItem.insertAdjacentElement("afterend", targetDetail);
+        
+            // Update target circles and labels
+            targetItems.forEach((item, i) => {
+                item.classList.toggle("active", i === index);
+                item.setAttribute("aria-pressed", i === index);
+            });
+        
+            // Highlight the connecting line up to the selected target
+            const progress = Math.max(
+                0,
+                selectedItem.offsetTop +
+                selectedItem.offsetHeight / 2 - 32
+            );
+        
+            targetList.style.setProperty(
+                "--active-progress",
+                progress + "px"
+            );
+        
+            // Update KPI information
+            targetImage.src = selectedTarget.image;
+            targetImage.alt = selectedTarget.title;
+        
+            targetDetailLabel.textContent = selectedTarget.label;
+            targetDetailTitle.textContent = selectedTarget.title;
+            targetDetailDescription.textContent = selectedTarget.description;
+        
+            // Display information card
+            targetDetail.classList.add("visible");
+        }
+        
+        // CLEAR SELECTED TARGET
+        
+        function clearTarget() {
+
+        targetItems.forEach(item => {
+            item.classList.remove("active");
+            item.setAttribute("aria-pressed", "false");
+        });
+    
+        // Restore the information card to its original position
+        targetList.insertAdjacentElement("afterend", targetDetail);
+    
+        targetList.style.setProperty("--active-progress", "0%");
+    
+        // Hide the information card
+        targetDetail.classList.remove("visible");
+    
+        targetImage.src = "";
+    }
+        
+        // HOVER AND CLICK INTERACTIONS
+        
+        targetItems.forEach((item, index) => {
+        
+            item.addEventListener("mouseenter", () => {
+                activateTarget(index);
+            });
+        
+            item.addEventListener("click", () => {
+                activateTarget(index);
+            });
+        
+        });
+        
+        // CLEAR WHEN MOUSE LEAVES THE ENTIRE TARGET SECTION
+        
+        targetExplorer.addEventListener("mouseleave", () => {
+            clearTarget();
+        });
+        
+        // CLEAR WHEN CLICKING OUTSIDE THE TARGET SECTION
+        
+        document.addEventListener("click", event => {
+        
+            if (!targetExplorer.contains(event.target)) {
+                clearTarget();
+            }
+        
+        });
+        
+        // INTERACTIVE PROJECT OBJECTIVES
+        
+        const objectiveOptions = document.querySelectorAll(".objective-option");
+        
+        const objectiveDetail = document.getElementById("objectiveDetail");
+        const objectiveCount = document.getElementById("objectiveCount");
+        
+        const objectiveDetailLabel = document.getElementById("objectiveDetailLabel");
+        const objectiveDetailIndex = document.getElementById("objectiveDetailIndex");
+        const objectiveDetailTitle = document.getElementById("objectiveDetailTitle");
+        const objectiveDetailDescription = document.getElementById("objectiveDetailDescription");
+        const objectiveDetailCategory = document.getElementById("objectiveDetailCategory");
+        
+        const objectiveProgress = document.querySelectorAll(".objective-progress span");
+        
+        // OBJECTIVE CONTENT
+        
+        const objectiveData = [
+            {
+                label: "OBJECTIVE 01",
+                title: " Key Performance Indicator",
+                description:
+                    "Provide a high-level overview of five key SDG 7 indicators covering electricity access, renewable energy adoption, energy efficiency, international financial flows for clean energy, and installed renewable electricity-generating capacity per capita."
+            },
+            {
+                label: "OBJECTIVE 02",
+                title: "Explore Global Energy Progress",
+                description:
+                    "Track progress toward UN SDG 7 goals through interactive data visualizations that present key energy indicators and make global developments easier to understand.",
+                category: "Progress Monitoring"
+            },
+            {
+                label: "OBJECTIVE 03",
+                title: "Make Complex Data Meaningful",
+                description:
+                    "Evaluate global progress toward SDG 7 by examining indicator trends, identifying performance gaps, and highlighting areas that require further attention.",
+                category: "Insight Generation"
+            }
+        ];
+        
+        // ACTIVATE SELECTED OBJECTIVE
+        
+        function activateObjective(index) {
+        
+            const selected = objectiveData[index];
+        
+            if (!selected) return;
+        
+            // Update selected objective button
+        
+            objectiveOptions.forEach((option, i) => {
+        
+                const isActive = i === index;
+        
+                option.classList.toggle("active", isActive);
+        
+                option.setAttribute(
+                    "aria-pressed",
+                    isActive ? "true" : "false"
+                );
+        
+            });
+        
+            // Update objective counter
+        
+            const formattedIndex = String(index + 1).padStart(2, "0");
+        
+            objectiveCount.textContent = `${formattedIndex} / 03`;
+        
+            objectiveDetailIndex.textContent = `${formattedIndex} — 03`;
+        
+            // Update detail panel content
+        
+            objectiveDetailLabel.textContent = selected.label;
+            objectiveDetailTitle.textContent = selected.title;
+            objectiveDetailDescription.textContent = selected.description;
+            objectiveDetailCategory.textContent = selected.category;
+        
+            // Update progress indicators
+        
+            objectiveProgress.forEach((bar, i) => {
+                bar.classList.toggle("active", i <= index);
+            });
+        
+            // Replay the reveal animation
+        
+            objectiveDetail.style.animation = "none";
+        
+            void objectiveDetail.offsetWidth;
+        
+            objectiveDetail.style.animation = "";
+        
+        }
+        
+        // OBJECTIVE BUTTON EVENTS
+        
+        objectiveOptions.forEach((option, index) => {
+        
+            option.addEventListener("click", () => {
+                activateObjective(index);
+            });
+
+});
+    </script>
+
+</body>
+</html>
+
