@@ -440,7 +440,7 @@
             box-shadow: 0 5px 18px rgba(0, 50, 90, .07);
         }
         
-        .objective-option-number {
+        .objective-number {
             display: grid;
             place-items: center;
             width: 42px;
@@ -453,36 +453,36 @@
             transition: all .3s ease;
         }
         
-        .objective-option.active .objective-option-number {
+        .objective-option.active .objective-number {
             background: var(--mck-deep-blue);
             border-color: var(--mck-deep-blue);
             color: white;
         }
         
-        .objective-option-text {
+        .objective-label {
             display: flex;
             flex-direction: column;
             gap: 3px;
         }
         
-        .objective-option-text strong {
+        .objective-label strong {
             color: var(--mck-deep-blue);
             font-size: .91rem;
             font-weight: 700;
         }
         
-        .objective-option-text span {
+        .objective-label span {
             color: var(--mck-text-muted);
             font-size: .76rem;
         }
         
-        .objective-option-arrow {
+        .objective-arrow {
             color: #91a2b2;
             font-size: 1.1rem;
             transition: transform .3s ease, color .3s ease;
         }
         
-        .objective-option.active .objective-option-arrow {
+        .objective-option.active .objective-arrow {
             color: var(--mck-electric-blue);
             transform: translateX(3px);
         }
@@ -591,7 +591,7 @@
         
         .objective-progress span.active {
             width: 35px;
-            background: #75b6e5;
+            background: #FBBF24;
         }
         
         @keyframes objectiveReveal {
@@ -627,16 +627,16 @@
                 padding: 14px 12px;
             }
         
-            .objective-option-number {
+            .objective-number {
                 width: 38px;
                 height: 38px;
             }
         
-            .objective-option-text strong {
+            .objective-label strong {
                 font-size: .83rem;
             }
         
-            .objective-option-text span {
+            .objective-label span {
                 font-size: .7rem;
             }
         
@@ -659,8 +659,8 @@
         
         @media (prefers-reduced-motion: reduce) {
             .objective-option,
-            .objective-option-number,
-            .objective-option-arrow,
+            .objective-number,
+            .objective-arrow,
             .objective-progress span {
                 transition: none;
             }
@@ -742,7 +742,7 @@
         
         .target-list::after {
             height: var(--active-progress);
-            background: var(--mck-electric-blue);
+            background: #FBBF24;
             transition: height 0.35s ease;
             z-index: 1;
         }
@@ -785,8 +785,8 @@
         .target-item:hover .target-circle,
         .target-item.active .target-circle {
             transform: scale(1.12);
-            border-color: var(--mck-electric-blue);
-            background: var(--mck-electric-blue);
+            border-color: #FBBF24;
+            background: #FBBF24;
             color: white;
             box-shadow: 0 5px 18px rgba(0, 90, 156, 0.18);
         }
@@ -1319,71 +1319,6 @@
             font-size: .9rem;
         }
 
-  
-        /* RECOGNITION */
-        
-        .recognition-section {
-            background: var(--mck-bg-light);
-        }
-        
-        .recognition-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            max-width: 850px;
-            margin: 0 auto;
-        }
-        
-        .award-card {
-            background: white;
-            border: 1px solid #e1e5e9;
-            padding: 25px;
-        }
-        
-        .award-certificate {
-            width: 100%;
-            height: 520px;
-            border: 1px solid #e1e5e9;
-            background: #fff;
-        }
-        
-        .award-card h3 {
-            color: var(--mck-deep-blue);
-            font-family: var(--font-serif);
-            font-size: 1.15rem;
-            margin-top: 20px;
-        }
-        
-        .award-card p {
-            color: var(--mck-text-muted);
-            font-size: .85rem;
-            margin-top: 8px;
-        }
-        
-        .award-link {
-            display: inline-block;
-            margin-top: 15px;
-            color: var(--mck-electric-blue);
-            font-size: .82rem;
-            font-weight: 700;
-        }
-        
-        .award-link:hover {
-            color: var(--mck-deep-blue);
-            text-decoration: underline;
-        }
-        
-        @media (max-width: 600px) {
-            .award-card {
-                padding: 15px;
-            }
-        
-            .award-certificate {
-                height: 400px;
-            }
-        }
-
-
-
         /* PROJECT INSIGHTS */
         
         .insights-section {
@@ -1712,8 +1647,7 @@
 
             .indicator-grid,
             .process-grid,
-            .finding-grid,
-            .recognition-grid {
+            .finding-grid {
                 grid-template-columns: 1fr;
             }
 
@@ -1751,7 +1685,7 @@
     <div class="container">
 
         <div class="breadcrumb">
-            <a href="/#projects">Projects</a> / Global Energy Progress Monitor
+            <a href="/#projects">Projects</a> / E-Commerce Performance Overview
         </div>
 
         <!-- BACKGROUND ANIMATION -->
@@ -1811,8 +1745,8 @@
             </div>
 
             <div class="meta-item">
-                <span class="meta-label">Recognition</span>
-                <span class="meta-value">Outstanding Dashboard Project</span>
+                <span class="meta-label">Deliverable</span>
+                <span class="meta-value">Interactive Excel Dashboard</span>
             </div>
         </div>
 
@@ -1836,21 +1770,21 @@
 
           
             <div class="dashboard-frame">
-                <a href="../projects/global-energy-dashboard.png"
+                <a href="../projects/ecommerce-performance-dashboard.png"
                    target="_blank"
                    rel="noopener noreferrer"
-                   aria-label="View full-size Global Energy Progress Monitor dashboard">
-            
+                   aria-label="View full-size E-Commerce Performance Overview dashboard">
+                
                     <img
-                        src="../projects/global-energy-dashboard.png"
-                        alt="Global Energy Progress Monitor dashboard overview"
+                        src="../projects/e-commerce-performance-dashboard.png"
+                        alt="E-Commerce Performance Overview dashboard"
                     >
-            
+                
                 </a>
             </div>
             
             <p class="image-caption">
-                Global Energy Progress Monitor – Overview Dashboard
+                E-Commerce Performance Overview – Excel Dashboard
             </p>
 
 
@@ -1899,7 +1833,7 @@
                     </p>
     
                     <div class="overview-kicker">
-                        Three Core Analytical Objectives
+                        Five Core Analytical Objectives
                     </div>
     
                 </div>
@@ -1911,7 +1845,7 @@
                     <div class="objective-heading">
                         <span>Explore The Objectives</span>
                         <span class="objective-count" id="objectiveCount">
-                            01 / 03
+                            01 / 05
                         </span>
                     </div>
     
@@ -1982,11 +1916,13 @@
                                 Data Consolidation
                             </span>
     
-                            <div class="objective-progress" id="objectiveProgress">
-                                <span class="active"></span>
-                                <span></span>
-                                <span></span>
-                            </div>
+                        <div class="objective-progress" id="objectiveProgress">
+                            <span class="active"></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
     
                         </div>
     
@@ -2009,9 +1945,10 @@
             <h2 class="section-title">What the Dashboard Measures</h2>
     
             <p class="section-intro">
-                Explore five key performance indicators aligned with
-                the United Nations Sustainable Development Goal 7.
-                Select a target to discover what the dashboard measures.
+                Explore six key performance indicators used to evaluate
+                sales activity, revenue generation, profitability, purchasing
+                behavior, and customer reach throughout the selected period.
+                Select an indicator to discover what the dashboard measures.
             </p>
     
             <div class="target-explorer" id="targetExplorer">
@@ -2103,12 +2040,12 @@
                       <!-- TARGET 6 -->
     
                     <button class="target-item" type="button"
-                        data-target="4">
+                        data-target="5">
     
                         <span class="target-circle">06</span>
     
                         <span class="target-label">
-                            <strong>Total Customers/strong>
+                            <strong>Total Customers</strong>
                             <span>
                                 Evaluating customer reach
                             </span>
@@ -2155,10 +2092,11 @@
             <h2 class="section-title">From Raw Data to Structured Insights</h2>
     
             <p class="section-intro">
-                Follow the analytical workflow, from the original datasets
-                through data preparation, modeling, and measure development
-                to the final interactive dashboard. Select each image to
-                view a larger preview and its corresponding activities.
+                Follow the analytical workflow, from the original e-commerce
+                dataset through data preparation, data modeling, PivotTable
+                analysis, and visualization to the final interactive Excel
+                dashboard. Select each image to view a larger preview and
+                its corresponding activities.
             </p>
     
             <div class="process-flow" id="processFlow">
@@ -2175,14 +2113,14 @@
                     <button
                         class="process-image-button"
                         type="button"
-                        data-modal-image="../projects/global-energy-raw-data.png"
+                        data-modal-image="../projects/ecom-raw-data.png"
                         data-modal-title="Raw Data"
-                        data-modal-description="The original energy-related datasets used as the starting point for the analysis."
-                        data-modal-points="Review the source datasets and available indicators|Identify the relevant fields and reporting periods|Prepare the source data for the next analytical stage"
-                        aria-label="View raw data stage"
+                        data-modal-description="The original e-commerce dataset used as the starting point for the analysis, providing the information needed to evaluate business performance."
+                        data-modal-points="Review the original e-commerce dataset|Identify relevant fields and performance metrics|Examine the available records for analysis"
+                        aria-label="View the original e-commerce dataset"
                     >
                         <img
-                            src="../projects/global-energy-raw-data.png"
+                            src="../projects/ecom-raw-data.png"
                             alt="Original energy dataset"
                             loading="lazy"
                         >
@@ -2191,16 +2129,17 @@
                     <h3>Raw Data</h3>
     
                     <p>
-                        Reviewing the original datasets and identifying
-                        the information relevant to the five SDG 7 indicators.
+                        Reviewing the original e-commerce dataset 
+                        and identifying the information needed to 
+                        analyze business performance.
                     </p>
     
                     <div class="process-details">
                         <strong>Key Activities</strong>
                         <ul>
-                            <li>Review source datasets</li>
-                            <li>Identify relevant indicators</li>
-                            <li>Examine available data fields</li>
+                            <li>Review the original dataset</li>
+                            <li>Identify relevant fields and metrics</li>
+                            <li>Examine the available records</li>
                         </ul>
                     </div>
     
@@ -2218,14 +2157,14 @@
                     <button
                         class="process-image-button"
                         type="button"
-                        data-modal-image="../projects/power-query.png"
+                        data-modal-image="../projects/ecom-power-query.png"
                         data-modal-title="Data Preparation"
-                        data-modal-description="Preparing and transforming the source datasets using Power Query."
+                        data-modal-description="Cleaning, transforming, and organizing the source data using Power Query to prepare it for analysis."
                         data-modal-points="Transform source data using Power Query|Prepare relevant columns and data types|Organize the data for analytical use"
-                        aria-label="View data preparation stage"
+                        aria-label="View the data preparation process using Power Query"
                     >
                         <img
-                            src="../projects/power-query.png"
+                            src="../projects/ecom-power-query.png"
                             alt="Power Query data preparation"
                             loading="lazy"
                         >
@@ -2234,16 +2173,16 @@
                     <h3>Data Preparation</h3>
     
                     <p>
-                        Preparing and transforming source datasets
-                        using Power Query to support consistent analysis.
+                        Cleaning, transforming, and organizing the 
+                        source data using Power Query to prepare it for analysis.
                     </p>
     
                      <div class="process-details">
                         <strong>Key Activities</strong>
                         <ul>
-                            <li>Transform source data</li>
+                            <li>Transform data using Power Query</li>
                             <li>Prepare columns and data types</li>
-                            <li>Organize analytical tables</li>
+                            <li>Organize the data for analysis</li>
                         </ul>
                     </div>
     
@@ -2261,14 +2200,14 @@
                     <button
                         class="process-image-button"
                         type="button"
-                        data-modal-image="../projects/data-model.png"
+                        data-modal-image="../projects/ecom-data-model.png"
                         data-modal-title="Data Modeling"
-                        data-modal-description="Structuring the prepared data in Power BI using a star-schema approach."
-                        data-modal-points="Organize the fact and dimension tables|Establish relationships between relevant tables|Create a structure for analysis and reporting"
-                        aria-label="View data modeling stage"
+                        data-modal-description="Establishing relationships between tables and organizing the prepared data using Power Pivot."
+                        data-modal-points="Organize the data tables|Establish relationships between relevant tables|Prepare the data model for analysis"
+                        aria-label="View the data modeling process using Power Pivot"
                     >
                         <img
-                            src="../projects/data-model.png"
+                            src="../projects/ecom-data-model.png"
                             alt="Power BI data model and relationships"
                             loading="lazy"
                         >
@@ -2277,8 +2216,8 @@
                     <h3>Data Modeling</h3>
     
                     <p>
-                        Organizing the analytical dataset using a
-                        star-schema structure and relevant table relationships.
+                        Establishing relationships between tables and 
+                        organizing the prepared data using Power Pivot.
                     </p>
     
                     <div class="process-details">
@@ -2286,7 +2225,7 @@
                         <ul>
                             <li>Organize fact and dimension tables</li>
                             <li>Establish table relationships</li>
-                            <li>Structure the analytical model</li>
+                            <li>Prepare the data model for analysis</li>
                         </ul>
                     </div>
     
@@ -2298,20 +2237,20 @@
     
                     <div class="process-step">
                         <span class="process-number">04</span>
-                        <span class="process-summary">Calculate</span>
+                        <span class="process-summary">Analyze</span>
                     </div>
     
                     <button
                         class="process-image-button"
                         type="button"
-                        data-modal-image="../projects/dax-sample.png"
-                        data-modal-title="Measure Development"
-                        data-modal-description="Developing Data Analysis Expressions (DAX) measures to calculate key indicators and support analytical reporting."
-                        data-modal-points="Develop DAX measures for the dashboard|Calculate key performance indicators|Support indicator comparisons and reporting"
-                        aria-label="View measure development stage"
+                        data-modal-image="../projects/ecom-pivot-table.png"
+                        data-modal-title="PivotTable Analysis"
+                        data-modal-description="Summarizing and examining e-commerce data through PivotTables to identify key business performance metrics and trends."
+                        data-modal-points="Summarize business performance data|Analyze sales and profitability|Examine customer and order patterns"
+                        aria-label="View the PivotTable analysis process"
                     >
                         <img
-                            src="../projects/dax-sample.png"
+                            src="../projects/ecom-pivot-table.png"
                             alt="Power BI DAX measures"
                             loading="lazy"
                         >
@@ -2320,16 +2259,16 @@
                     <h3>Measure Development</h3>
     
                     <p>
-                        Developing DAX measures and calculations
-                        to support key performance indicators and reporting.
+                        Summarizing and examining e-commerce data through
+                        PivotTables to identify key business performance metrics and trends.
                     </p>
     
                     <div class="process-details">
                         <strong>Key Activities</strong>
                         <ul>
-                            <li>Develop DAX measures</li>
-                            <li>Calculate key indicators</li>
-                            <li>Support analytical reporting</li>
+                            <li>Summarize business performance data</li>
+                            <li>Analyze sales and profitability</li>
+                            <li>Examine customer and order patterns</li>
                         </ul>
                     </div>
     
@@ -2347,14 +2286,14 @@
                     <button
                         class="process-image-button"
                         type="button"
-                        data-modal-image="../projects/chart-2.png"
+                        data-modal-image="../projects/ecom-pivot-table.png"
                         data-modal-title="Data Visualization"
-                        data-modal-description="Developing visual elements to communicate energy indicators, comparisons, and trends."
-                        data-modal-points="Select suitable visualizations for the indicators|Present comparisons and trends|Organize dashboard elements for clear interpretation"
-                        aria-label="View data visualization stage"
+                        data-modal-description="Creating PivotCharts and visual elements to present business performance, comparisons, and trends clearly."
+                        data-modal-points="Create PivotCharts for data visualization|Present performance trends and comparisons|Organize dashboard elements for clear interpretation"
+                        aria-label="View the data visualization process using PivotCharts"
                     >
                         <img
-                            src="../projects/chart-2.png"
+                            src="../projects/ecom-pivot-table.png"
                             alt="Power BI dashboard visualizations"
                             loading="lazy"
                         >
@@ -2363,15 +2302,15 @@
                     <h3>Data Visualization</h3>
     
                     <p>
-                        Designing visual elements to communicate
-                        patterns, comparisons, and performance across indicators.
+                        Creating PivotCharts and visual elements to 
+                        present business performance, comparisons, and trends clearly.
                     </p>
     
                     <div class="process-details">
                         <strong>Key Activities</strong>
                         <ul>
-                            <li>Select suitable visualizations</li>
-                            <li>Present patterns and comparisons</li>
+                            <li>Create PivotCharts</li>
+                            <li>Present performance trends and comparisons</li>
                             <li>Organize the dashboard layout</li>
                         </ul>
                     </div>
@@ -2390,15 +2329,15 @@
                     <button
                         class="process-image-button"
                         type="button"
-                        data-modal-image="../projects/global-energy-dashboard.png"
-                        data-modal-title="Global Energy Progress Monitor"
-                        data-modal-heading="Dashboard Insights"
-                        data-modal-description="The completed dashboard overview bringing together five key indicators to examine global progress toward Sustainable Development Goal 7."
-                        data-modal-points="Explore electricity access across countries|Examine renewable energy and energy efficiency indicators|Review international financial flows for clean energy|Compare installed renewable electricity capacity per capita"
-                        aria-label="View final Global Energy Progress Monitor dashboard"
+                        data-modal-image="../projects/e-commerce-performance-dashboard.png"
+                        data-modal-title="E-Commerce Performance Overview"
+                        data-modal-heading="Dashboard Overview"
+                        data-modal-description="The completed interactive Excel dashboard bringing together key performance indicators, analytical summaries, and visualizations to evaluate e-commerce business performance."
+                        data-modal-points="Review key performance indicators|Explore business performance through charts|Analyze sales, profitability, and transaction performance|Use filters to examine different years and regions"
+                        aria-label="View the final E-Commerce Performance Overview dashboard"
                     >
                         <img
-                            src="../projects/global-energy-dashboard.png"
+                            src="../projects/e-commerce-performance-dashboard.png"
                             alt="Global Energy Progress Monitor final dashboard"
                             loading="lazy"
                         >
@@ -2407,16 +2346,16 @@
                     <h3>Dashboard Output</h3>
     
                     <p>
-                        Bringing the prepared data, analytical measures,
-                        and visualizations together in the final dashboard.
+                        Bringing together the prepared data, analytical summaries, 
+                        and visualizations into an interactive Excel dashboard.
                     </p>
     
                     <div class="process-details">
                         <strong>What the Dashboard Presents</strong>
                         <ul>
-                            <li>Five key SDG 7 indicators</li>
-                            <li>Country-level comparisons</li>
-                            <li>Energy progress over time</li>
+                            <li>Present key performance indicators</li>
+                            <li>Explore business performance through charts</li>
+                            <li>Use filters to analyze different years and regions</li>
                         </ul>
                     </div>
     
@@ -2440,9 +2379,10 @@
             </h2>
     
             <p class="section-intro">
-                Key findings from the analysis of global energy indicators, 
-                revealing progress, disparities, and opportunities for improvement, 
-                alongside recommendations for addressing identified gaps.
+                Key findings from the 2025 e-commerce performance dashboard,
+                highlighting profitability, transaction retention, and
+                delivery performance, alongside recommendations to support
+                better business decisions.
             </p>
     
             <div class="insights-panel">
@@ -2460,7 +2400,7 @@
     
                         <span class="insight-content">
                             <h3>
-                                Progress Does Not Guarantee Universal Electricity Access
+                                Strong Profitability
                             </h3>
                         </span>
     
@@ -2473,11 +2413,9 @@
                                 <span class="insight-detail-label">KEY FINDING</span>
                     
                                 <p>
-                                    The line chart shows sustained long-term growth in
-                                    electricity access, particularly in the later years.
-                                    However, only 57.6% of countries achieved 100% access
-                                    across all areas. This indicates that global progress
-                                    has not yet translated into universal access.
+                                    The business generated $35.09M in revenue and $15.11M
+                                    in profit, achieving a 43.07% profit margin. Electronics
+                                    led category profitability, contributing $2.84M in profit.
                                 </p>
                             </div>
                     
@@ -2485,9 +2423,9 @@
                                 <span class="insight-detail-label">RECOMMENDED ACTION</span>
                     
                                 <p>
-                                    Prioritize underserved communities and countries
-                                    with remaining electricity access gaps to help
-                                    advance universal electricity access.
+                                    Prioritize inventory and marketing efforts on Electronics,
+                                    Jewelry, and Home Appliances to strengthen profitability
+                                    and support continued business growth.
                                 </p>
                             </div>
                     
@@ -2509,7 +2447,7 @@
     
                         <span class="insight-content">
                             <h3>
-                                Clean Energy Progress Remains Uneven
+                                High Transaction Retention
                             </h3>
                         </span>
     
@@ -2522,12 +2460,9 @@
                                 <span class="insight-detail-label">KEY FINDING</span>
                     
                                 <p>
-                                    Fewer than half of countries meet the dashboard's
-                                    benchmarks for renewable energy adoption and energy
-                                    efficiency. Meanwhile, high renewable electricity-
-                                    generating capacity per capita, as seen in Iceland
-                                    and Norway, does not necessarily indicate universal
-                                    or affordable electricity access.
+                                    The business recorded a 92.85% transaction retention rate
+                                    across 27.6K transactions, with only 7.15% (approximately
+                                    1.97K transactions) classified as returned.
                                 </p>
                             </div>
                     
@@ -2535,9 +2470,9 @@
                                 <span class="insight-detail-label">RECOMMENDED ACTION</span>
                     
                                 <p>
-                                    Continue expanding clean-energy adoption, improving
-                                    energy efficiency, and addressing gaps in
-                                    electricity access.
+                                    Monitor returned transactions and investigate their
+                                    potential causes to identify opportunities to reduce
+                                    returns and improve the overall purchasing experience.
                                 </p>
                             </div>
                     
@@ -2559,7 +2494,7 @@
     
                         <span class="insight-content">
                             <h3>
-                                Financial Support Should Be Examined Alongside Energy Needs
+                                Delivery Performance Opportunities
                             </h3>
                         </span>
     
@@ -2572,12 +2507,11 @@
                                 <span class="insight-detail-label">KEY FINDING</span>
                     
                                 <p>
-                                    The clean-energy financial-flow chart identifies
-                                    major funding recipients, while the electricity-
-                                    access table highlights countries with substantial
-                                    access gaps. Comparing these indicators can help
-                                    identify where financial support and electrification
-                                    needs may not align.
+                                    The dashboard recorded 17.36K on-time orders, 3.35K
+                                    delayed orders, and 4.93K cancelled orders, highlighting
+                                    opportunities to improve operational efficiency.
+                                    Additionally, the USA generated the highest reported
+                                    revenue at $20.26M.
                                 </p>
                             </div>
                     
@@ -2585,9 +2519,10 @@
                                 <span class="insight-detail-label">RECOMMENDED ACTION</span>
                     
                                 <p>
-                                    Further assess funding allocation alongside
-                                    country-level energy needs to help direct support
-                                    toward underserved areas.
+                                    Review fulfillment processes and address potential causes
+                                    of delayed and cancelled orders. Strengthen the USA market
+                                    while exploring opportunities to expand performance in
+                                    other markets.
                                 </p>
                             </div>
                     
@@ -2598,55 +2533,6 @@
     
         </div>
     </section>
-
-    <!-- RECOGNITION -->
-    
-    <section class="recognition-section">
-        <div class="container">
-    
-            <p class="eyebrow">06 / Recognition</p>
-    
-            <h2 class="section-title">Recognizing Analytical Excellence</h2>
-    
-            <p class="section-intro">
-                Recognition received through the DataSense Analytics
-                Power BI Masterclass and related professional learning.
-            </p>
-    
-            <div class="recognition-grid">
-    
-                <div class="award-card">
-    
-                    <iframe
-                        class="award-certificate"
-                        src="../projects/cert.pdf"
-                        title="Certificate of Recognition"
-                        loading="lazy"
-                    ></iframe>
-    
-                    <h3>Certificate of Recognition</h3>
-    
-                    <p>
-                        Recognition for achievement in the Global Energy
-                        Progress Monitor project and analytical work.
-                    </p>
-    
-                    <a
-                        class="award-link"
-                        href="../projects/cert.pdf"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        View Full Certificate →
-                    </a>
-    
-                </div>
-    
-            </div>
-    
-        </div>
-    </section>
-
 
 </main>
 
@@ -2891,7 +2777,7 @@
             {
                 label: "04",
                 title: "Profit Margin",
-                image: "projects/ecom-kpi-4.png"",
+                image: "projects/ecom-kpi-4.png",
                 description: "Evaluates the percentage of revenue retained as profit, helping assess the business's profitability and operational performance."
             },
             {
@@ -2969,6 +2855,8 @@
     }
         
         // HOVER AND CLICK INTERACTIONS
+
+        activateTarget(0);
         
         targetItems.forEach((item, index) => {
         
@@ -3075,9 +2963,8 @@
         
             const formattedIndex = String(index + 1).padStart(2, "0");
         
-            objectiveCount.textContent = `${formattedIndex} / 03`;
-        
-            objectiveDetailIndex.textContent = `${formattedIndex} — 03`;
+            objectiveCount.textContent = `${formattedIndex} / 05`;
+            objectiveDetailIndex.textContent = `${formattedIndex} — 05`;
         
             // Update detail panel content
         
